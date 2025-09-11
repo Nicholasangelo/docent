@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+python-dotenv
+openai
+langgraph
+langgraph-checkpoint-sqlite
+pydantic
+python-multipart

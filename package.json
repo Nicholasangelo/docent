@@ -1,0 +1,26 @@
+{
+  "name": "docent-ai-monorepo",
+  "version": "1.0.0",
+  "description": "Art Expert System with React Frontend and Python Backend",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "npm run dev --workspace=@docent/frontend",
+    "dev:backend": "cd packages/backend && python -m uvicorn server:api --reload --port 8000",
+    "build": "npm run build --workspace=@docent/frontend",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "install:all": "npm install && npm run install:backend",
+    "install:backend": "cd packages/backend && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
